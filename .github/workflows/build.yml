@@ -23,11 +23,11 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract project
-        run: unzip -o DOT_Auto_source.zip
+        run: unzip -o DOT_Auto_022_source.zip
 
-      - name: Fix Java imports
-        run: |
-          sed -i 's/import android.media.session.\*;/import android.media.session.MediaController; import android.media.session.MediaSessionManager;/' dot_auto_src/app/src/main/java/ru/alex/dotauto/MainActivity.java
+      - name: Prepare offline speech
+        working-directory: dot_auto_src
+        run: bash prepare-model.sh
 
       - name: Build APK
         working-directory: dot_auto_src
@@ -35,5 +35,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DOT-Auto-APK
+          name: DOT-Auto-022
           path: dot_auto_src/app/build/outputs/apk/debug/app-debug.apk
